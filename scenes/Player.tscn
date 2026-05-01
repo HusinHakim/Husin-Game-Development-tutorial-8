@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://beg452kqkfydx"]
+[gd_scene load_steps=8 format=3 uid="uid://beg452kqkfydx"]
 
 [ext_resource type="Script" uid="uid://djpootugy4fyc" path="res://scripts/Player.gd" id="1_kyqiw"]
 [ext_resource type="Texture2D" uid="uid://d2oej36eq8vvl" path="res://assets/kenney_platformerpack/Spritesheets/spritesheet_alien.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dpnuijhsx0eak" path="res://assets/kenney_platformerpack/PNG/Particles/brickGrey_small.png" id="3_part"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(52.924, 76.884)
@@ -61,6 +62,14 @@ _data = {
 &"Walk": SubResource("4")
 }
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_run"]
+emission_shape = 3
+emission_box_extents = Vector3(30, 1, 1)
+spread = 180.0
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, -100, 0)
+
 [node name="Player" type="CharacterBody2D" unique_id=354923017]
 script = ExtResource("1_kyqiw")
 
@@ -78,3 +87,10 @@ frame = 2
 libraries/ = SubResource("AnimationLibrary_mtsb7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=622094757]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(0, 40)
+emitting = false
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_run")
+texture = ExtResource("3_part")
